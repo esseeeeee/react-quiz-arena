@@ -7,17 +7,28 @@ function optionClass(i, answer, correct) {
   if (i === answer) return 'border-red-500 bg-red-50'
   return 'border-stone-200 opacity-50'
 }
- 
+
 function Question({ question, answer, isLast, dispatch }) {
   const nextRef = useRef(null)
- 
+
   useEffect(() => {
     if (answer !== null) nextRef.current.focus()
   }, [answer])
- 
+
+  useEffect(() => {
+    function handleKey(e) {
+      const n = Number(e.key)
+      if (answer === null && n >= 1 && n <= question.options.length) {
+        dispatch({ type: 'answer', option: n - 1 })
+      }
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [answer, dispatch, question.options.length])
+
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
- 
+
   return (
     <div className="rounded-xl bg-white p-6 shadow">
       <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[#8B1C2C]">
@@ -36,6 +47,7 @@ function Question({ question, answer, isLast, dispatch }) {
               optionClass(i, answer, question.answer)
             }
           >
+            <span className="mr-2 font-semibold text-stone-500">{i + 1}.</span>
             {option}
           </button>
         ))}
