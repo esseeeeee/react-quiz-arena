@@ -15,7 +15,7 @@ P5: B, because nextRef.current is still null when you click the option, so .focu
 P6: B, because when time runs out, status changes to 'finished', so <Timer> unmounts and React runs its cleanup function (clearInterval) to stop the timer. Actually: When the timer reached 0:00, the screen switched to the finish screen, <Timer> unmounted, and the countdown stopped because React ran the cleanup function.
 P7: A, because the effect runs once on mount with a single setInterval every 1000ms (1 second), so the time drops by 1 second for each real second. Actually: Watching the timer after clicking Start showed 1 second disappearing for every real second.
 P8: B, because each useLocalStorage call creates its own separate state inside that component, so updating one doesn't automatically re-render another component calling the hook. Actually: Adding a score in one place did not make another component using useLocalStorage('leaderboard', []) update right away on its own.
-P9: 
+P9: A, because typing in the name box only changes the name, not scores, and useMemo reuses the cached sorted list until scores changes. Actually: Clearing the console and typing Ana in the name box logged sorting 0 times.
 P10:
 
 ## Part C · Bug hunt
