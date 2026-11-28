@@ -12,9 +12,9 @@ P2: B, bacause Vite sends index.html (HTML) for a missing file, so res.json() fa
 P3: A, because the button has a typo in the action name ('strat' instead of 'start'). Actually: Clicking Start did not show the question, and the Console showed an unknown action error for strat.
 P4: A, because "A string of HTML" is wrong for question 1, so your score stays 0 / 120, your pick turns red, the right answer turns green, and the other two choices fade. Actually: Clicking "A string of HTML" kept the score at 0 / 120, made that option red, made the right option green, and faded the other two options.
 P5: B, because nextRef.current is still null when you click the option, so .focus() throws a null error in the Console, while the button still shows up without focus. Actually: Clicking an option showed the Next button without focusing it, and the Console showed a null error.
-P6: 
-P7:
-P8:
+P6: B, because when time runs out, status changes to 'finished', so <Timer> unmounts and React runs its cleanup function (clearInterval) to stop the timer. Actually: When the timer reached 0:00, the screen switched to the finish screen, <Timer> unmounted, and the countdown stopped because React ran the cleanup function.
+P7: A, because the effect runs once on mount with a single setInterval every 1000ms (1 second), so the time drops by 1 second for each real second. Actually: Watching the timer after clicking Start showed 1 second disappearing for every real second.
+P8: 
 P9:
 P10:
 
