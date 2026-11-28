@@ -23,6 +23,6 @@ For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: Saw a blank page and an infinite loop error (Too many re-renders) in the Console inside <PlayerCard>. It happened because calling state setter during render breaks React's rule that rendering must be pure without triggering state updates. Fixed it by moving the state update out of render into an event handler or useEffect in src/bughunt/PlayerCard.jsx.
 Bug 2: Saw the player name input lose focus after typing each letter so you had to click back into it. It happened because defining NameField inside PlayerCard created a brand-new component function on every render, breaking React's component-identity rule and remounting the input. Fixed it by moving NameField outside PlayerCard and passing name and setName as props.
-Bug 3: 
+Bug 3: Saw clicking Bonus +5 XP add only 1 XP instead of 5 XP per click. It happened because the loop called setXp(xp + 1) five times using the same stale xp value from that render, breaking state updates that rely on previous state. Fixed it by using the updater function setXp((prev) => prev + 5) so each update gets the latest XP value.
 Bug 4:
 Bug 5:
