@@ -7,8 +7,8 @@ GitHub username: esseeeeee
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:
-P2:
+P1: B, <StrictMode> runs effects twice in dev mode. Actually: 2 requests for questions.json showed up in the Network tab on refresh.
+P2: B, Vite sends index.html (HTML) for a missing file, so res.json() fails and goes to catch. Actually: The page showed Could not load the questions. and the Console showed a JSON error.
 P3:
 P4:
 P5:
