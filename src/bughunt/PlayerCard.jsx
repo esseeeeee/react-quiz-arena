@@ -1,5 +1,16 @@
 import { useState } from 'react'
 
+function NameField({ name, setName }) {
+  return (
+    <input
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      placeholder="Type your player name"
+      className="w-full rounded-lg border border-stone-300 px-3 py-2"
+    />
+  )
+}
+
 function PlayerCard() {
   const [name, setName] = useState('')
   const [xp, setXp] = useState(0)
@@ -21,12 +32,7 @@ function PlayerCard() {
       <p className="mb-2 text-sm font-bold uppercase tracking-wide text-amber-800">
         Bug hunt · Player card
       </p>
-      <input
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Type your player name"
-        className="w-full rounded-lg border border-stone-300 px-3 py-2"
-      />
+      <NameField name={name} setName={setName} />
       <p className="mt-3 text-lg">
         <b>{shownName}</b> · {xp} XP
       </p>

@@ -22,7 +22,7 @@ P10: B, because when Header is rendered outside <SettingsContext>, useContext(Se
 For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: Saw a blank page and an infinite loop error (Too many re-renders) in the Console inside <PlayerCard>. It happened because calling state setter during render breaks React's rule that rendering must be pure without triggering state updates. Fixed it by moving the state update out of render into an event handler or useEffect in src/bughunt/PlayerCard.jsx.
-Bug 2:
-Bug 3:
+Bug 2: Saw the player name input lose focus after typing each letter so you had to click back into it. It happened because defining NameField inside PlayerCard created a brand-new component function on every render, breaking React's component-identity rule and remounting the input. Fixed it by moving NameField outside PlayerCard and passing name and setName as props.
+Bug 3: 
 Bug 4:
 Bug 5:
