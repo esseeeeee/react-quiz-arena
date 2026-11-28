@@ -4,10 +4,11 @@ import Header from './components/Header.jsx'
 import Message from './components/Message.jsx'
 import StartScreen from './components/StartScreen.jsx'
 import Question from './components/Question.jsx'
+import Progress from './components/Progress.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index } = state
+  const { questions, status, index, answer, points } = state
 
   useEffect(() => {
     let ignore = false
@@ -39,7 +40,21 @@ function App() {
         {status === 'ready' && (
           <StartScreen count={questions.length} dispatch={dispatch} />
         )}
-        {status === 'active' && <Question question={questions[index]} />}
+        {status === 'active' && (
+          <>
+            <Progress
+              index={index}
+              total={questions.length}
+              points={points}
+              answer={answer}
+            />
+            <Question
+              question={questions[index]}
+              answer={answer}
+              dispatch={dispatch}
+            />
+          </>
+        )}
       </main>
     </div>
   )
