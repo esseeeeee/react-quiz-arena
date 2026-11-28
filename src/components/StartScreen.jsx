@@ -4,7 +4,18 @@ import Leaderboard from './Leaderboard.jsx'
 
 const LEVELS = ['easy', 'normal', 'hard']
 
-function StartScreen({ count, scores, dispatch }) {
+function shuffle(list) {
+  const copy = [...list]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const temp = copy[i]
+    copy[i] = copy[j]
+    copy[j] = temp
+  }
+  return copy
+}
+
+function StartScreen({ questions, scores, dispatch }) {
   const { difficulty, setDifficulty } = useContext(SettingsContext)
   const seconds = SECONDS_PER_QUESTION[difficulty]
 
@@ -18,7 +29,7 @@ function StartScreen({ count, scores, dispatch }) {
       <div className="rounded-xl bg-white p-8 text-center shadow">
         <h2 className="text-2xl font-bold">Ready to play?</h2>
         <p className="mt-2 text-stone-500">
-          {count} questions about React. Each correct answer is worth 10 points.
+          {questions.length} questions about React. Each correct answer is worth 10 points.
         </p>
         <div className="mt-5 flex justify-center gap-2">
           {LEVELS.map((level) => (
@@ -41,7 +52,11 @@ function StartScreen({ count, scores, dispatch }) {
         <button
           type="button"
           onClick={() =>
-            dispatch({ type: 'start', secondsPerQuestion: seconds })
+            dispatch({
+              type: 'start',
+              secondsPerQuestion: seconds,
+              questions: shuffle(questions),
+            })
           }
           className="mt-6 cursor-pointer rounded-lg bg-[#8B1C2C] px-8 py-3 font-semibold text-white hover:bg-[#6E1522]"
         >
