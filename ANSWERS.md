@@ -21,7 +21,7 @@ P10: B, because when Header is rendered outside <SettingsContext>, useContext(Se
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: Saw a blank page and an infinite loop error (Too many re-renders) in the Console inside <PlayerCard>. It happened because calling state setter during render breaks React's rule that rendering must be pure without triggering state updates. Fixed it by moving the state update out of render into an event handler or useEffect in src/bughunt/PlayerCard.jsx.
 Bug 2:
 Bug 3:
 Bug 4:
