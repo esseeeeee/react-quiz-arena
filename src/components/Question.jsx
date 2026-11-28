@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+
 function optionClass(i, answer, correct) {
   if (answer === null)
     return 'cursor-pointer border-stone-300 hover:border-[#8B1C2C]'
@@ -6,7 +8,16 @@ function optionClass(i, answer, correct) {
   return 'border-stone-200 opacity-50'
 }
  
-function Question({ question, answer, dispatch }) {
+function Question({ question, answer, isLast, dispatch }) {
+  const nextRef = useRef(null)
+ 
+  useEffect(() => {
+    if (answer !== null) nextRef.current.focus()
+  }, [answer])
+ 
+  let nextLabel = 'Next'
+  if (isLast) nextLabel = 'Finish'
+ 
   return (
     <div className="rounded-xl bg-white p-6 shadow">
       <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[#8B1C2C]">
@@ -29,6 +40,16 @@ function Question({ question, answer, dispatch }) {
           </button>
         ))}
       </div>
+      {answer !== null && (
+        <button
+          ref={nextRef}
+          type="button"
+          onClick={() => dispatch({ type: 'next' })}
+          className="mt-5 w-full cursor-pointer rounded-lg bg-[#8B1C2C] py-3 font-semibold text-white hover:bg-[#6E1522]"
+        >
+          {nextLabel}
+        </button>
+      )}
     </div>
   )
 }

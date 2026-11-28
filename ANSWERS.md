@@ -11,8 +11,8 @@ P1: B, because <StrictMode> runs effects twice in dev mode. Actually: 2 requests
 P2: B, bacause Vite sends index.html (HTML) for a missing file, so res.json() fails and goes to catch. Actually: The page showed Could not load the questions. and the Console showed a JSON error.
 P3: A, because the button has a typo in the action name ('strat' instead of 'start'). Actually: Clicking Start did not show the question, and the Console showed an unknown action error for strat.
 P4: A, because "A string of HTML" is wrong for question 1, so your score stays 0 / 120, your pick turns red, the right answer turns green, and the other two choices fade. Actually: Clicking "A string of HTML" kept the score at 0 / 120, made that option red, made the right option green, and faded the other two options.
-P5: 
-P6:
+P5: B, because nextRef.current is still null when you click the option, so .focus() throws a null error in the Console, while the button still shows up without focus. Actually: Clicking an option showed the Next button without focusing it, and the Console showed a null error.
+P6: 
 P7:
 P8:
 P9:
