@@ -16,7 +16,7 @@ P6: B, because when time runs out, status changes to 'finished', so <Timer> unmo
 P7: A, because the effect runs once on mount with a single setInterval every 1000ms (1 second), so the time drops by 1 second for each real second. Actually: Watching the timer after clicking Start showed 1 second disappearing for every real second.
 P8: B, because each useLocalStorage call creates its own separate state inside that component, so updating one doesn't automatically re-render another component calling the hook. Actually: Adding a score in one place did not make another component using useLocalStorage('leaderboard', []) update right away on its own.
 P9: A, because typing in the name box only changes the name, not scores, and useMemo reuses the cached sorted list until scores changes. Actually: Clearing the console and typing Ana in the name box logged sorting 0 times.
-P10:
+P10: B, because when Header is rendered outside <SettingsContext>, useContext(SettingsContext) returns null, so reading difficulty from null crashes with an error. Actually: Refreshing the page with Header outside <SettingsContext> made the page go blank and showed a null error about reading difficulty in the Console.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
